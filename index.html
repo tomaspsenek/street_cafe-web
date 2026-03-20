@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STREET CAFÉ – AVION Shopping Park Bratislava</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF6;
+    --espresso: #2C1F14;
+    --dark-wood: #3D2B1A;
+    --caramel: #B8834A;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --fog: #EDE8E0;
+    --text-dark: #1E1410;
+    --text-mid: #6B5C4E;
+    --text-light: #A89880;
+    --glass: rgba(253,250,246,0.85);
+    --shadow-warm: 0 8px 40px rgba(44,31,20,0.10);
+    --shadow-card: 0 2px 20px rgba(44,31,20,0.08);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(200,170,120,0.18);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-warm); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--espresso); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--text-mid); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--caramel); }
+  .nav-cta {
+    background: var(--espresso); color: var(--gold-light) !important;
+    padding: 9px 22px; border-radius: 50px;
+    transition: background 0.25s !important;
+  }
+  .nav-cta:hover { background: var(--caramel) !important; color: var(--warm-white) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--espresso); border-radius: 2px; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 80px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-content {
+    padding: 80px 64px 80px 80px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--fog); border: 1px solid var(--gold-light);
+    border-radius: 50px; padding: 6px 16px; margin-bottom: 28px;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--caramel); text-transform: uppercase;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.0;
+    color: var(--espresso); letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .hero-title em { font-style: italic; color: var(--caramel); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 400; color: var(--text-mid);
+    margin-bottom: 20px; line-height: 1.4;
+  }
+  .hero-desc {
+    font-size: 0.95rem; color: var(--text-light);
+    line-height: 1.75; max-width: 420px; margin-bottom: 44px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--espresso); color: var(--gold-light);
+    padding: 14px 32px; border-radius: 50px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.06em;
+    text-decoration: none; display: inline-block;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(44,31,20,0.22);
+  }
+  .btn-primary:hover { background: var(--caramel); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(184,131,74,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--espresso);
+    padding: 14px 32px; border-radius: 50px;
+    border: 1.5px solid var(--gold); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.06em;
+    text-decoration: none; display: inline-block;
+    transition: background 0.25s, color 0.25s, transform 0.2s;
+  }
+  .btn-outline:hover { background: var(--gold-light); color: var(--espresso); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative; height: 100vh;
+    background: var(--fog);
+    animation: fadeIn 1.2s ease both 0.2s;
+  }
+  .hero-img-stack {
+    position: absolute; inset: 0;
+    display: grid; grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+  .hero-img-stack img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .hero-img-stack img:hover { transform: scale(1.03); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(247,243,238,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-stats {
+    position: absolute; bottom: 48px; left: -60px;
+    background: var(--glass);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(200,170,120,0.25);
+    border-radius: var(--radius);
+    padding: 20px 28px;
+    display: flex; gap: 28px; align-items: center;
+    box-shadow: var(--shadow-warm);
+    animation: fadeUp 1s ease both 0.5s;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600; color: var(--espresso);
+    display: block;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--text-light); letter-spacing: 0.05em; text-transform: uppercase; }
+  .stat-divider { width: 1px; height: 36px; background: var(--gold-light); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 80px; }
+  .section-tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--caramel);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; color: var(--espresso); line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--caramel); }
+  .section-desc { font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; max-width: 540px; }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .about-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .about-badge-float {
+    position: absolute; top: 28px; right: -16px;
+    background: var(--espresso); color: var(--gold-light);
+    border-radius: var(--radius);
+    padding: 18px 22px; text-align: center;
+    box-shadow: var(--shadow-warm);
+  }
+  .about-badge-float strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; display: block; line-height: 1;
+  }
+  .about-badge-float span { font-size: 0.7rem; letter-spacing: 0.08em; opacity: 0.7; text-transform: uppercase; }
+  .about-features { display: grid; gap: 16px; margin-top: 36px; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--warm-white); border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    border: 1px solid var(--fog);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .about-feature:hover { border-color: var(--gold-light); box-shadow: var(--shadow-card); }
+  .feature-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--fog); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    border: 1px solid var(--gold-light);
+  }
+  .feature-text h4 { font-size: 0.88rem; font-weight: 500; color: var(--espresso); margin-bottom: 2px; }
+  .feature-text p { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+  /* ─── MENU ─── */
+  #menu { background: var(--warm-white); }
+  .menu-header { text-align: center; margin-bottom: 60px; }
+  .menu-header .section-desc { margin: 0 auto; }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .menu-card {
+    background: var(--cream);
+    border: 1px solid var(--fog);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .menu-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--caramel), var(--gold));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease;
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(44,31,20,0.12); border-color: var(--gold-light); }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+  .menu-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; color: var(--espresso);
+    margin-bottom: 10px;
+  }
+  .menu-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ─── ATMOSPHERE ─── */
+  #atmosphere {
+    background: var(--espresso);
+    color: var(--gold-light);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 0;
+  }
+  .atm-content { padding: 100px 80px; display: flex; flex-direction: column; justify-content: center; }
+  .atm-content .section-tag { color: var(--gold); }
+  .atm-content .section-title { color: var(--cream); }
+  .atm-content .section-desc { color: rgba(247,243,238,0.65); }
+  .atm-list { list-style: none; margin-top: 40px; display: grid; gap: 18px; }
+  .atm-list li {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 0.9rem; color: var(--gold-light);
+  }
+  .atm-list li::before {
+    content: ''; width: 20px; height: 1px;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .atm-visual {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+  .atm-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .atm-visual .span-2 { grid-column: 1 / -1; }
+
+  /* ─── WHY ─── */
+  #why { background: var(--cream); }
+  .why-header { text-align: center; margin-bottom: 60px; }
+  .why-header .section-desc { margin: 0 auto; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    border: 1px solid var(--fog); border-radius: var(--radius); overflow: hidden;
+  }
+  .why-item {
+    background: var(--warm-white);
+    padding: 40px 28px; text-align: center;
+    border-right: 1px solid var(--fog);
+    transition: background 0.25s;
+  }
+  .why-item:last-child { border-right: none; }
+  .why-item:hover { background: var(--fog); }
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--gold-light);
+    line-height: 1; display: block; margin-bottom: 14px;
+  }
+  .why-item h4 { font-size: 0.9rem; font-weight: 500; color: var(--espresso); margin-bottom: 8px; }
+  .why-item p { font-size: 0.8rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ─── GALLERY ─── */
+  #gallery { background: var(--warm-white); }
+  .gallery-header { margin-bottom: 48px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 12px;
+  }
+  .gallery-item { border-radius: var(--radius-sm); overflow: hidden; position: relative; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item.tall { grid-row: 1 / 3; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(44,31,20,0.4) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  /* placeholder imgs */
+  .ph-cafe-1 { background: linear-gradient(135deg, #c8a96e22, #3d2b1a11); }
+  .ph-espresso { background: linear-gradient(135deg, #8B6914 20%, #3D2B1A 80%); }
+  .ph-cozy { background: linear-gradient(135deg, #e8d5b0 0%, #b8834a44 100%); }
+  .ph-window { background: linear-gradient(135deg, #f7f3ee 0%, #c9a96e33 100%); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .contact-info .section-title { margin-bottom: 36px; }
+  .contact-details { display: grid; gap: 20px; margin-bottom: 40px; }
+  .contact-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding-bottom: 20px; border-bottom: 1px solid var(--fog);
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--espresso); color: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-text span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); }
+  .contact-text strong { display: block; font-size: 0.92rem; color: var(--espresso); margin-top: 2px; font-weight: 500; }
+  .contact-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-contact {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 50px; font-size: 0.84rem; font-weight: 500;
+    text-decoration: none; cursor: pointer; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-call { background: var(--espresso); color: var(--gold-light); border: none; }
+  .btn-call:hover { background: var(--caramel); transform: translateY(-2px); }
+  .btn-nav { background: transparent; color: var(--espresso); border: 1.5px solid var(--gold); }
+  .btn-nav:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ig { background: transparent; color: var(--text-mid); border: 1.5px solid var(--fog); }
+  .btn-ig:hover { border-color: var(--gold-light); color: var(--caramel); transform: translateY(-2px); }
+
+  .contact-map {
+    border-radius: var(--radius);
+    overflow: hidden;
+    height: 420px;
+    box-shadow: var(--shadow-warm);
+    border: 1px solid var(--fog);
+    position: relative;
+    background: var(--fog);
+  }
+  .contact-map iframe { width: 100%; height: 100%; border: none; }
+  .hours-card {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--glass); backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(200,170,120,0.3);
+    border-radius: var(--radius-sm); padding: 16px 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .hours-card h5 { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--caramel); margin-bottom: 10px; }
+  .hours-row { display: flex; justify-content: space-between; gap: 24px; font-size: 0.8rem; color: var(--text-mid); padding: 3px 0; }
+  .hours-row strong { color: var(--espresso); font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--espresso); color: var(--gold-light);
+    padding: 60px 80px 36px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;
+    padding-bottom: 48px; border-bottom: 1px solid rgba(200,170,120,0.15);
+    margin-bottom: 32px;
+  }
+  .footer-brand .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; letter-spacing: 0.12em;
+    margin-bottom: 14px; display: block;
+  }
+  .footer-brand .logo-text span { color: var(--gold); }
+  .footer-brand p { font-size: 0.85rem; color: rgba(232,213,176,0.6); line-height: 1.75; max-width: 280px; }
+  .footer-col h5 {
+    font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; display: grid; gap: 10px; }
+  .footer-col ul li { font-size: 0.84rem; color: rgba(232,213,176,0.6); }
+  .footer-col ul a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: rgba(232,213,176,0.35);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    section { padding: 80px 48px; }
+    nav { padding: 16px 32px; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-content { padding: 60px 48px 40px; }
+    .hero-visual { height: 60vw; min-height: 360px; }
+    .hero-stats { left: 24px; right: 24px; bottom: 24px; flex-wrap: wrap; justify-content: center; }
+    #about { grid-template-columns: 1fr; gap: 48px; }
+    .about-badge-float { right: 0; }
+    #atmosphere { grid-template-columns: 1fr; }
+    .atm-visual { grid-template-columns: 1fr 1fr; height: 320px; }
+    .atm-content { padding: 64px 48px; }
+    #contact { grid-template-columns: 1fr; gap: 48px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item.tall { grid-row: auto; }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 64px 24px; }
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--glass); backdrop-filter: blur(18px); padding: 24px; gap: 20px; border-bottom: 1px solid var(--fog); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 48px 24px 32px; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-outline { text-align: center; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    footer { padding: 48px 24px 28px; }
+    .footer-top { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    .contact-btns { flex-direction: column; }
+    .btn-contact { justify-content: center; }
+  }
+
+  /* ─── DIVIDER ─── */
+  .ornament {
+    text-align: center; padding: 8px; color: var(--gold-light); font-size: 0.8rem; letter-spacing: 0.3em;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">STREET <span>CAFÉ</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">O nás</a></li>
+    <li><a href="#menu">Ponuka</a></li>
+    <li><a href="#atmosphere">Priestor</a></li>
+    <li><a href="#gallery">Galéria</a></li>
+    <li><a href="#contact" class="nav-cta">Kontakt</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">AVION Shopping Park · Bratislava</div>
+    <h1 class="hero-title">STREET<br><em>CAFÉ</em></h1>
+    <p class="hero-subtitle">Vaša kávová pauza v AVION Shopping Parku</p>
+    <p class="hero-desc">Štýlová kaviareň v srdci nákupného centra. Ideálne miesto na oddych počas nakupovania, pokojné posedenie pri šálke kávy alebo pracovné stretnutie v príjemnej atmosfére.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Pozrieť ponuku</a>
+      <a href="#contact" class="btn-outline">Ako sa k nám dostať</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-stack">
+      <img src="foto4.png" alt="Street Café interiér" onerror="this.style.background='linear-gradient(135deg,#f7f3ee,#c9a96e33)';this.removeAttribute('src')">
+      <img src="foto1.png" alt="Street Café nápoje" onerror="this.style.background='linear-gradient(135deg,#e8d5b0,#b8834a44)';this.removeAttribute('src')">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">9+</span>
+        <span class="stat-label">Rokov v AVION</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">5–10€</span>
+        <span class="stat-label">Za osobu</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">★ 3.1</span>
+        <span class="stat-label">Google hodnotenie</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <img src="foto4.png" alt="Interiér kaviarne" onerror="this.style.background='linear-gradient(160deg,#f7f3ee 0%,#c9a96e44 100%)';this.removeAttribute('src')">
+    <div class="about-badge-float">
+      <strong>☕</strong>
+      <span>Specialty<br>Coffee</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <p class="section-tag reveal">O kaviarni</p>
+    <h2 class="section-title reveal reveal-delay-1">Moderná kaviareň<br>pre <em>moderného</em> človeka</h2>
+    <p class="section-desc reveal reveal-delay-2">Street Café je útočiskom pre každého, kto hľadá chvíľu pokoja uprostred ruchu nákupného centra. Náš moderný interiér, pohodlné sedenie a starostlivo pripravené nápoje robia z každej pauzy malý zážitok.</p>
+    <div class="about-features">
+      <div class="about-feature reveal reveal-delay-2">
+        <div class="feature-icon">🪑</div>
+        <div class="feature-text">
+          <h4>Pohodlné sedenie</h4>
+          <p>Čalúnené kreslá a mäkké sedenie pre váš dokonalý oddych</p>
+        </div>
+      </div>
+      <div class="about-feature reveal reveal-delay-3">
+        <div class="feature-icon">✨</div>
+        <div class="feature-text">
+          <h4>Moderný interiér</h4>
+          <p>Kombinácia dreva, skla a jemného ambientného osvetlenia</p>
+        </div>
+      </div>
+      <div class="about-feature reveal reveal-delay-4">
+        <div class="feature-icon">🤝</div>
+        <div class="feature-text">
+          <h4>Ideálne na stretnutia</h4>
+          <p>Pracovné meeting alebo priateľské posedenie – sme tu pre vás</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <p class="section-tag reveal">Naša ponuka</p>
+    <h2 class="section-title reveal reveal-delay-1">Čo vám <em>pripravíme</em></h2>
+    <p class="section-desc reveal reveal-delay-2">Čerstvé suroviny, starostlivá príprava a láska k remeslu – v každom šálke, v každom zákusku.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <span class="menu-icon">☕</span>
+      <h3>Káva & Espresso</h3>
+      <p>Espresso, cappuccino, latte, flat white – každý šálok s láskou a presnosťou</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <span class="menu-icon">🍵</span>
+      <h3>Čaje & Teplé nápoje</h3>
+      <p>Výber prémiových čajov, horúca čokoláda a sezónne špeciality</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <span class="menu-icon">🥤</span>
+      <h3>Studené nápoje</h3>
+      <p>Cold brew, iced coffee, limonády, fresh džúsy a osviežujúce koktaily</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-3">
+      <span class="menu-icon">🎂</span>
+      <h3>Dezerty & Zákusky</h3>
+      <p>Domáce koláče, torty, cheesecake a čerstvé pečivo každý deň</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-4">
+      <span class="menu-icon">🥪</span>
+      <h3>Ľahké občerstvenie</h3>
+      <p>Sendviče, toasty, croissanty – ideálne na rýchlu svačinu počas nakupovania</p>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section id="atmosphere">
+  <div class="atm-content">
+    <p class="section-tag reveal">Priestor & Atmosféra</p>
+    <h2 class="section-title reveal reveal-delay-1">Zažite <em>pokoj</em><br>v srdci mesta</h2>
+    <p class="section-desc reveal reveal-delay-2">Náš priestor bol navrhnutý tak, aby ste sa okamžite cítili doma. Svetlý, vzdušný interiér s teplými materiálmi vytvára príjemnú atmosféru pre každého hosťa.</p>
+    <ul class="atm-list">
+      <li class="reveal reveal-delay-2">Komfortné čalúnené sedenie</li>
+      <li class="reveal reveal-delay-3">Moderný dizajnový interiér</li>
+      <li class="reveal reveal-delay-3">Svetlý a vzdušný priestor</li>
+      <li class="reveal reveal-delay-4">Pokojná zóna v rušnom nákupnom centre</li>
+      <li class="reveal reveal-delay-4">Jemné ambientné osvetlenie</li>
+    </ul>
+  </div>
+  <div class="atm-visual">
+    <img src="foto4.png" alt="Interiér kaviarne" class="span-2" onerror="this.style.background='linear-gradient(135deg,#3d2b1a,#6b4c2a)';this.removeAttribute('src')">
+    <img src="foto3.png" alt="Káva" onerror="this.style.background='linear-gradient(135deg,#5c3d22,#8b6914)';this.removeAttribute('src')">
+    <img src="foto2.png" alt="Vitrina" onerror="this.style.background='linear-gradient(135deg,#4a3020,#7a5535)';this.removeAttribute('src')">
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-header">
+    <p class="section-tag reveal">Prečo práve my</p>
+    <h2 class="section-title reveal reveal-delay-1">5 dôvodov, prečo sa <em>zastaviť</em></h2>
+    <p class="section-desc reveal reveal-delay-2">Každá návšteva Street Café je malý rituál. Tu je dôvod, prečo sa k nám návštevníci radi vracajú.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <span class="why-num">01</span>
+      <h4>Oddych počas nákupov</h4>
+      <p>Dokonalá pauza od nákupného ruchu priamo v AVION Shopping Parku</p>
+    </div>
+    <div class="why-item reveal reveal-delay-1">
+      <span class="why-num">02</span>
+      <h4>Kvalitná káva</h4>
+      <p>Prémiové kávové zrná a skúsení baristovia – každý deň, každý šálok</p>
+    </div>
+    <div class="why-item reveal reveal-delay-2">
+      <span class="why-num">03</span>
+      <h4>Pohodlné posedenie</h4>
+      <p>Mäkké kreslá a príjemný interiér pre váš skutočný oddych</p>
+    </div>
+    <div class="why-item reveal reveal-delay-3">
+      <span class="why-num">04</span>
+      <h4>Príjemná obsluha</h4>
+      <p>Usmiaty personál, ktorý sa postará o každý váš požiadavok</p>
+    </div>
+    <div class="why-item reveal reveal-delay-4">
+      <span class="why-num">05</span>
+      <h4>Business stretnutia</h4>
+      <p>Diskrétne prostredie ideálne pre pracovné rokovania a meetingy</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <p class="section-tag reveal">Galéria</p>
+    <h2 class="section-title reveal reveal-delay-1">Naša <em>atmosféra</em> v obrazoch</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item tall reveal">
+      <img src="foto4.png" alt="Interiér Street Café" onerror="this.style.background='linear-gradient(160deg,#f0e8d8,#c8a870)';this.removeAttribute('src')">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="foto3.png" alt="Espresso" onerror="this.style.background='linear-gradient(135deg,#6b4226,#3d2b1a)';this.removeAttribute('src')">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="foto2.png" alt="Vitrina so zákuskami" onerror="this.style.background='linear-gradient(135deg,#e8d5b0,#b8834a)';this.removeAttribute('src')">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3">
+      <img src="foto1.png" alt="Nápoje" onerror="this.style.background='linear-gradient(135deg,#d4e8c2,#8db870)';this.removeAttribute('src')">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-4">
+      <img src="foto4.png" alt="Kaviareň detail" onerror="this.style.background='linear-gradient(135deg,#f7f3ee,#e8d5b0)';this.removeAttribute('src')">
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-tag reveal">Kontakt</p>
+    <h2 class="section-title reveal reveal-delay-1">Nájdete nás<br>v <em>AVION</em> Shopping Parku</h2>
+    <div class="contact-details">
+      <div class="contact-row reveal reveal-delay-2">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <span>Adresa</span>
+          <strong>Ivanská cesta 5740/16, 821 04 Bratislava</strong>
+          <strong style="margin-top:2px; font-weight:400; font-size:0.82rem; color:var(--text-light)">AVION Shopping Park</strong>
+        </div>
+      </div>
+      <div class="contact-row reveal reveal-delay-3">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <span>Telefón</span>
+          <strong>02/434 115 91</strong>
+        </div>
+      </div>
+      <div class="contact-row reveal reveal-delay-3">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-text">
+          <span>Otváracie hodiny</span>
+          <strong>Po – Pi: 09:00 – 21:00</strong>
+          <strong style="margin-top:2px; font-weight:400; font-size:0.82rem;">So – Ne: 09:00 – 21:00</strong>
+        </div>
+      </div>
+      <div class="contact-row reveal reveal-delay-4">
+        <div class="contact-icon">💳</div>
+        <div class="contact-text">
+          <span>Ceny</span>
+          <strong>5 – 10 € za osobu</strong>
+        </div>
+      </div>
+    </div>
+    <div class="contact-btns reveal reveal-delay-4">
+      <a href="tel:02434115 91" class="btn-contact btn-call">📞 Zavolať</a>
+      <a href="https://maps.google.com/?q=Ivanská+cesta+5740/16+Bratislava" target="_blank" class="btn-contact btn-nav">🗺 Navigovať</a>
+      <a href="https://www.instagram.com/" target="_blank" class="btn-contact btn-ig">📸 Instagram</a>
+      <a href="https://www.facebook.com/" target="_blank" class="btn-contact btn-ig">👤 Facebook</a>
+    </div>
+  </div>
+  <div class="contact-map reveal reveal-delay-2">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2662.23!2d17.1596!3d48.1502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476c8a3b1a2b3c4d%3A0x5e6f7a8b9c0d1e2f!2sAVION+Shopping+Park+Bratislava!5e0!3m2!1ssk!2ssk!4v1710000000000!5m2!1ssk!2ssk"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Street Café mapa">
+    </iframe>
+    <div class="hours-card">
+      <h5>Dnes otvorené</h5>
+      <div class="hours-row"><strong>Ráno</strong> <span>09:00</span></div>
+      <div class="hours-row"><strong>Zatváranie</strong> <span>21:00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">STREET <span>CAFÉ</span></span>
+      <p>Moderná kaviareň v AVION Shopping Parku v Bratislave. Váš ostrůvok pokoja uprostred nakupovacieho ruchu – káva, dezerty a príjemná obsluha na jednom mieste.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigácia</h5>
+      <ul>
+        <li><a href="#about">O kaviarni</a></li>
+        <li><a href="#menu">Ponuka</a></li>
+        <li><a href="#atmosphere">Atmosféra</a></li>
+        <li><a href="#gallery">Galéria</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Kontakt</h5>
+      <ul>
+        <li>Ivanská cesta 5740/16</li>
+        <li>821 04 Bratislava</li>
+        <li>AVION Shopping Park</li>
+        <li><a href="tel:02434115 91">02/434 115 91</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Street Café Bratislava. Všetky práva vyhradené.</span>
+    <span>Ivanská cesta 5740/16, AVION Shopping Park</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
